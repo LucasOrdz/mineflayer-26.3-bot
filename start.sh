@@ -96,7 +96,7 @@ if [ -f run/viaproxy.pid ] && kill -0 "$(cat run/viaproxy.pid)" 2>/dev/null; the
   echo "ViaProxy ya corriendo (PID $(cat run/viaproxy.pid))."
 else
   echo "Iniciando ViaProxy..."
-  nohup java -jar "$VIAPROXY_JAR" > logs/viaproxy.log 2>&1 &
+  nohup java -jar "$VIAPROXY_JAR" config viaproxy.yml > logs/viaproxy.log 2>&1 &
   echo $! > run/viaproxy.pid
   sleep 5
   if ! kill -0 "$(cat run/viaproxy.pid)" 2>/dev/null; then
