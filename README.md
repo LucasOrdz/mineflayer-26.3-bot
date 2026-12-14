@@ -110,13 +110,32 @@ MC_INGAME_NAME=TuNombreExactoEnMinecraft
 ./stop.sh           # detiene todo
 ```
 
-### Comandos del bot (sin adjuntarse)
+### Chat interactivo (escribir y Enter)
 
 ```bash
-./cmd.sh "afk on"       # activar anti-AFK
-./cmd.sh "afk off"      # desactivar anti-AFK
-./cmd.sh "afk status"   # ver estado
-./cmd.sh "quit"         # cerrar bot
+./chat.sh
+```
+
+```
+Chat> /towny pacifico
+[enviado] /towny pacifico
+Chat> hola a todos
+[enviado] hola a todos
+Chat> salir
+```
+
+Cualquier línea se manda al servidor:
+- `/comando` → se ejecuta como comando.
+- `texto` → se manda como mensaje de chat.
+- `afk on` / `afk off` / `status` / `help` → comandos del bot.
+
+### Comandos directos (sin prompt)
+
+```bash
+./cmd.sh "afk on"
+./cmd.sh "afk off"
+./cmd.sh "afk status"
+./cmd.sh "quit"
 ```
 
 ### Ver el bot en vivo
