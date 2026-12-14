@@ -192,10 +192,31 @@ function onEnd(reason) {
 
 // ---------- Comandos por consola ----------
 function handleCommand(line) {
-  const cmd = line.trim().toLowerCase();
-  if (!cmd) return;
+  const raw = line.trim();
+  if (!raw) return;
+  const lower = raw.toLowerCase();
 
-  switch (cmd) {
+  // --- Comandos con argumento: say / chat / cmd / send ---
+  const m = raw.match(/^(say|chat|cmd|send)\s+([\s\S]+)$/i);
+  if (m) {
+    const sub = m[1].toLowerCase();
+    let text = m[2].trim();
+
+    if (sub === 'cmd' || sub === 'send') {
+      if (!text.startsWith('/')) text = '/' + text;
+    }
+
+    if (!bot || !bot.entity) {
+      log('No se puede enviar: el bot no esta conectado.');
+      return;
+    }
+
+    bot.chat(text);
+    log(`[enviado] ${text}`);
+    return;
+  }
+
+  switch (lower) {
     case 'afk on':
     case 'afk':
       if (afkEnabled) {
@@ -229,6 +250,19 @@ function handleCommand(line) {
       log('--------------------');
       break;
 
+    case 'help':
+    case 'ayuda':
+      log('------ COMANDOS ------');
+      log('  afk on            -> activar anti-AFK');
+      log('  afk off           -> desactivar anti-AFK');
+      log('  afk status        -> ver estado');
+      log('  say <texto>       -> hablar en el chat');
+      log('  cmd <comando>     -> ejecutar comando (ej: cmd spawn)');
+      log('  send <comando>    -> alias de cmd');
+      log('  quit              -> cerrar');
+      log('----------------------');
+      break;
+
     case 'quit':
     case 'exit':
     case 'stop':
@@ -236,8 +270,8 @@ function handleCommand(line) {
       break;
 
     default:
-      log(`Comando desconocido: "${line.trim()}"`);
-      log('Comandos: afk on | afk off | afk status | quit');
+      log(`Comando desconocido: "${raw}"`);
+      log('Escribi "help" para ver los comandos.');
   }
 }
 
@@ -258,7 +292,7 @@ process.on('SIGTERM', () => shutdown('SIGTERM'));
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 rl.on('line', handleCommand);
 
-log('Bot iniciado. Comandos: afk on | afk off | afk status | quit');
+log('Bot iniciado. Escribi "help" para ver los comandos.');
 log(`AFK por defecto: ${CFG.afkEnabledByDefault ? 'ACTIVADO' : 'DESACTIVADO'}`);
 log('Auto-relog: SIEMPRE ACTIVO');
 
