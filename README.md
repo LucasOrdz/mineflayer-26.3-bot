@@ -47,7 +47,7 @@ tmux -V
 ```bash
 cd ~/mineflayer-26.3-bot
 npm install
-chmod +x start.sh stop.sh cmd.sh
+chmod +x start.sh stop.sh cmd.sh setup-account.sh
 ```
 
 ---
@@ -75,9 +75,13 @@ nano .env
 La autenticación con Microsoft la hace **ViaProxy**, no el bot.
 
 ```bash
-java -jar ViaProxy.jar cli
+chmod +x setup-account.sh
+./setup-account.sh
+```
 
-# Dentro del prompt:
+El script descarga ViaProxy y abre el modo CLI. Dentro escribí:
+
+```
 account add microsoft
 # -> abre el link que muestra, ingresa el codigo, loguea tu cuenta
 
