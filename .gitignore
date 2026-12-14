@@ -1,0 +1,22 @@
+# Dependencias
+node_modules/
+
+# Configuracion local (contiene datos personales)
+.env
+
+# Runtime
+logs/
+run/
+ViaProxy.jar
+viaproxy.yml
+auth-cache.json
+*.log
+
+# ViaProxy data
+accounts.json
+ViaLoader/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
