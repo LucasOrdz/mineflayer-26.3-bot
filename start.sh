@@ -49,42 +49,15 @@ if [ ! -f "$VIAPROXY_JAR" ]; then
   fi
 fi
 
-# ---- 3. Generar viaproxy.yml ----
+# ---- 3. Generar viaproxy.yml (formato v1, ViaProxy 3.4.13) ----
 cat > viaproxy.yml <<EOF
-frontend:
-  bind-address: 127.0.0.1:${PROXY_PORT}
-  online-mode: false
-  compression-threshold: 256
-  suppress-packet-errors: false
-  haproxy: false
-  log-client-status-requests: false
-  motd:
-    description: ''
-    favicon-path: ''
-  resource-pack-url: ''
-  wildcard-domain-handling: NONE
-proxy:
-  minecraft-account-index: 0
-  bungeecord-player-info-passthrough: false
-  allow-legacy-client-passthrough: false
-  chat-signing: true
-  rewrite-handshake-packet: true
-  rewrite-transfer-packets: true
-  fake-accept-resource-packs: false
-  simple-voice-chat-support: false
-  fix-fabric-particle-api: true
-  skip-config-state-packet-queue: false
-  log-ips: true
-backend:
-  address: ${SERVER_HOST}:${SERVER_PORT}
-  version: ${TARGET_VERSION}
-  connect-timeout: 8000
-  auth-method: ${VIA_AUTH}
-  betacraft-auth: false
-  allow-beta-pinging: false
-  haproxy: false
-advanced:
-  ignore-protocol-translation-errors: false
+bind-address: 127.0.0.1:${PROXY_PORT}
+target-address: ${SERVER_HOST}:${SERVER_PORT}
+target-version: ${TARGET_VERSION}
+connect-timeout: 8000
+proxy-online-mode: false
+auth-method: ${VIA_AUTH}
+minecraft-account-index: 0
 EOF
 
 echo "viaproxy.yml generado (auth=$VIA_AUTH, target=$SERVER_HOST:$SERVER_PORT v$TARGET_VERSION)"
