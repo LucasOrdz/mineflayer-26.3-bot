@@ -258,8 +258,12 @@ function handleCommand(line) {
       log('  afk status        -> ver estado');
       log('  say <texto>       -> hablar en el chat');
       log('  cmd <comando>     -> ejecutar comando (ej: cmd spawn)');
-      log('  send <comando>    -> alias de cmd');
       log('  quit              -> cerrar');
+      log('');
+      log('  Cualquier otro texto se manda al chat.');
+      log('  Si empieza con "/" se manda como comando.');
+      log('  Ej: hola        -> chat "hola"');
+      log('  Ej: /spawn      -> comando /spawn');
       log('----------------------');
       break;
 
@@ -270,8 +274,13 @@ function handleCommand(line) {
       break;
 
     default:
-      log(`Comando desconocido: "${raw}"`);
-      log('Escribi "help" para ver los comandos.');
+      // Cualquier otra cosa: mandarla al chat del servidor
+      if (!bot || !bot.entity) {
+        log(`Comando desconocido: "${raw}" (no conectado). Escribi "help".`);
+        return;
+      }
+      bot.chat(raw);
+      log(`[chat] ${raw}`);
   }
 }
 
