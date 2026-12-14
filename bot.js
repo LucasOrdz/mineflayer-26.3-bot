@@ -70,7 +70,18 @@ function createBot() {
   bot.once('spawn', onSpawn);
   bot.on('chat', (username, message) => {
     if (username === bot.username) return;
-    log(`<${username}> ${message}`);
+    // Formato tipo chat, con color
+    console.log(`\x1b[36m<${username}>\x1b[0m ${message}`);
+  });
+  bot.on('playerJoined', (player) => {
+    if (player.username !== bot.username) {
+      console.log(`\x1b[33m[+] ${player.username} entro al servidor\x1b[0m`);
+    }
+  });
+  bot.on('playerLeft', (player) => {
+    if (player.username !== bot.username) {
+      console.log(`\x1b[33m[-] ${player.username} salio del servidor\x1b[0m`);
+    }
   });
   bot.on('kicked', (reason) => {
     log('KICKED:', typeof reason === 'string' ? reason : JSON.stringify(reason));
@@ -271,6 +282,11 @@ function handleCommand(line) {
     case 'exit':
     case 'stop':
       shutdown('comando quit');
+      break;
+
+    case 'clear':
+    case 'cls':
+      console.clear();
       break;
 
     default:
