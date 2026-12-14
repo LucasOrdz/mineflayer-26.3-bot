@@ -110,6 +110,15 @@ MC_INGAME_NAME=TuNombreExactoEnMinecraft
 ./stop.sh           # detiene todo
 ```
 
+### Cambiar de servidor rápido
+
+```bash
+./use-asgard.sh      # play.asgardlegacy.com (26.3)
+./use-servicraft.sh  # servicraft.org (1.18.2)
+```
+
+Cada uno actualiza `.env` y reinicia el bot automáticamente.
+
 ### Chat interactivo (escribir y Enter)
 
 ```bash
